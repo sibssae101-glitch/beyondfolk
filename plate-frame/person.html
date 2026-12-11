@@ -79,6 +79,20 @@
   .log li span{flex:0 0 38px;color:var(--ph);font-weight:700}
   .log li+li{border-top:1px dashed var(--edge-soft)}
 
+  .radar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .radar svg{flex:0 0 auto;width:214px;height:214px;max-width:100%}
+  .rv{flex:1;min-width:150px}
+  .rv .r{display:flex;align-items:center;gap:8px;padding:5px 0}
+  .rv .r b{flex:0 0 48px;font-size:11px;font-weight:700;color:var(--ink2)}
+  .rv .r .b2{flex:1;height:4px;border-radius:2px;background:var(--plank);overflow:hidden}
+  .rv .r .b2 i{display:block;height:100%;background:var(--forest)}
+  .rv .r span{flex:0 0 22px;text-align:right;font-size:10.5px;color:var(--ph);font-weight:700}
+  .note{font-size:10.5px;color:var(--ph);margin:10px 0 0;line-height:1.5}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+  .grid .work+.work,.grid .chan+.chan{margin-top:0}
+
   .empty{font-size:11.5px;color:var(--ph);line-height:1.6}
   .foot{padding:16px 14px 0;text-align:center;font-size:10.5px;color:var(--ph)}
 </style>
@@ -102,6 +116,29 @@
   var c = COL[P.tone] || COL["t-plank"];
   document.getElementById("crumb").textContent = "명패 › " + P.name;
   document.title = P.name + " · Beyondfolk";
+
+  var RAD = P.radar || {};
+  var axes = Object.keys(RAD), n = axes.length || 6;
+  function rp(i, r) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [110 + r * Math.cos(a), 110 + r * Math.sin(a)]; }
+  var R = 66;
+  var rings = [1, .75, .5, .25].map(function (f) {
+    var p = []; for (var i = 0; i < n; i++) { var q = rp(i, R * f); p.push(q[0].toFixed(1) + "," + q[1].toFixed(1)); }
+    return '<polygon points="' + p.join(" ") + '" fill="none" stroke="var(--edge-soft)" stroke-width="1"/>';
+  }).join("");
+  var spokes = "", labels = "", shape = [];
+  axes.forEach(function (k, i) {
+    var e = rp(i, R), t = rp(i, R + 15), a = rp(i, R + 24);
+    spokes += '<line x1="110" y1="110" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="var(--edge-soft)" stroke-width="1"/>';
+    var anchor = Math.abs(t[0] - 110) < 2 ? "middle" : (t[0] > 110 ? "start" : "end");
+    labels += '<text x="' + a[0].toFixed(1) + '" y="' + (a[1] + 3).toFixed(1) + '" text-anchor="' + anchor + '" font-size="9.5" font-weight="700" fill="var(--ph)">' + esc(k) + '</text>';
+    var v = rp(i, R * Math.max(0, Math.min(100, RAD[k])) / 100);
+    shape.push(v[0].toFixed(1) + "," + v[1].toFixed(1));
+  });
+  var radar = '<div class="radar"><svg viewBox="0 0 220 220" role="img" aria-label="활동 육각 레이더">' + rings + spokes +
+    '<polygon points="' + shape.join(" ") + '" fill="var(--forest-bg)" stroke="var(--forest)" stroke-width="1.6" stroke-linejoin="round"/>' + labels + '</svg>' +
+    '<div class="rv">' + axes.map(function (k) {
+      return '<div class="r"><b>' + esc(k) + '</b><span class="b2"><i style="width:' + RAD[k] + '%"></i></span><span>' + RAD[k] + '</span></div>';
+    }).join("") + '</div></div><p class="note">명패에 쌓인 기록에서 다시 계산되는 수치입니다.</p>';
 
   var groups = P.groups.length ? P.groups.map(function (g) {
     return '<div class="grp"><div class="gh"><b>' + esc(g.name) + '</b><span class="tag' + (g.state === "진행 중" ? "" : " t") + '">' + esc(g.role) + '</span><span class="pc">' + g.members + '명 · ' + g.pct + '%</span></div><p>' + esc(g.doing) + '</p><div class="bar"><i style="width:' + g.pct + '%"></i></div></div>';
@@ -127,9 +164,10 @@
       '<div class="nums"><div><b>' + P.counts.connect + '</b><span>연결</span></div><div><b>' + P.counts.give + '</b><span>품앗이</span></div><div><b>' + P.counts.works + '</b><span>만든 것</span></div></div>' +
     '</div>' +
     '<section class="sec"><h2>소개</h2><p class="bio">' + esc(P.bio) + '</p></section>' +
+    '<section class="sec"><h2>활동 육각 레이더<span class="n">6가지 수치</span></h2>' + radar + '</section>' +
     '<section class="sec"><h2>지금 하는 일<span class="n">모임 ' + P.groups.length + '</span></h2>' + groups + '</section>' +
-    '<section class="sec"><h2>이 사람의 채널<span class="n">' + P.channels.length + '곳</span></h2>' + channels + '</section>' +
-    '<section class="sec"><h2>만든 것<span class="n">' + P.works.length + '</span></h2>' + works + '</section>' +
+    '<section class="sec"><h2>이 사람의 채널<span class="n">' + P.channels.length + '곳</span></h2><div class="grid">' + channels + '</div></section>' +
+    '<section class="sec"><h2>만든 것<span class="n">' + P.works.length + '</span></h2><div class="grid">' + works + '</div></section>' +
     '<section class="sec"><h2>최근 기록</h2>' + log + '</section>';
 })();
 </script>
