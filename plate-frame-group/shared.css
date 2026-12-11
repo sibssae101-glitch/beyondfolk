@@ -754,3 +754,98 @@ input{font-family:inherit;font-size:inherit;color:inherit}
   .foot{padding:0 14px 20px;flex-direction:column;align-items:flex-start;gap:6px}
   .foot .sep{display:none}
 }
+
+/* ══════════════════════════════════════════════════════════════
+   폰(≤900) 적응형 — 2026-12-11
+   · 1단으로 접고, 본문 14~15px·보조 12~13px
+   · 터치 대상 최소 44px, 카드 안쪽 16~18px, 카드 사이 12px
+   · 탭·칩은 줄바꿈(가로 스크롤 0), 아래 탭은 안전영역까지
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:900px){
+  body{font-size:15px;line-height:1.55}
+  .app{padding:16px 16px calc(96px + env(safe-area-inset-bottom));gap:12px}
+  .rail>*+*{margin-top:12px}
+
+  /* 카드 */
+  .card{border-radius:16px}
+  .card.pad{padding:18px}
+  .card-h{padding:15px 16px}
+  .card-h h3{font-size:14px}
+  .card-h .more{font-size:12.5px;padding:6px 2px}
+  .sect{margin:4px 0 12px;gap:9px}
+  .sect h2{font-size:14.5px}
+  .sect .aside{font-size:12px}
+  .hr{margin:14px 0}
+
+  /* 글자 */
+  .post .body{font-size:14.5px;line-height:1.7}
+  .post .phead .tx .nm{font-size:14.5px}
+  .post .phead .tx .hd{font-size:12.5px}
+  .gcard .top b{font-size:14px}
+  .gcard .meta{font-size:12px}
+  .brow{font-size:13.5px;padding:10px 0}
+  .brow .role{font-size:11.5px}
+  .brow .st{font-size:11.5px}
+  .chat .msg .bub{font-size:14px;line-height:1.6}
+  .chat .msg .bub .by{font-size:11.5px}
+  .dm .tx b,.ppl .tx b{font-size:13.5px}
+  .dm .tx p,.ppl .tx p{font-size:12.5px}
+  .tag{font-size:12px;padding:3px 8px}
+  .medal{height:28px;font-size:11.5px}
+  .menu a{font-size:14px}
+  .cat a{font-size:13.5px}
+  .lead{font-size:14px}
+  .field{font-size:14px}
+  .ipt{font-size:14px;height:44px}
+  .ipt.area{height:84px}
+  .frow{padding:14px 0}
+  .frow .lb{font-size:13.5px}
+
+  /* 누를 것: 최소 44px */
+  .btn{height:44px;padding:0 16px;font-size:14px;border-radius:10px}
+  .btn.sm{height:44px;padding:0 14px;font-size:13.5px;border-radius:9px}
+  .btn.icon{width:44px;height:44px}
+  .back{height:44px;padding:0 14px;font-size:13.5px}
+  .chips{gap:9px}
+  .chips button{height:44px;padding:0 15px;font-size:13.5px;border-radius:22px}
+  .tabline{gap:18px;margin-bottom:14px}
+  .tabline button{padding:12px 0 13px;font-size:14px;min-height:44px}
+  .menu a,.cat a{min-height:46px;padding:11px 12px;border-radius:11px}
+  .dm,.ppl{padding:13px 16px;min-height:58px}
+  .radios button{height:44px;padding:0 15px;font-size:13.5px}
+  .setlist a{min-height:48px;padding:12px 12px;font-size:14px}
+  .toggle{width:44px;height:26px;border-radius:13px}
+  .toggle::after{width:20px;height:20px;top:3px;right:3px}
+  .toggle.off::after{left:3px}
+
+  /* 가로 스크롤 없이 줄바꿈 */
+  .mstrip{overflow:visible;margin:0 0 12px;padding:0}
+  .mstrip .chips{flex-wrap:wrap;gap:8px}
+  .gsel{flex-wrap:wrap;gap:8px}
+  .gsel button{flex:0 0 auto;min-height:44px;padding:9px 13px;font-size:13px}
+
+  /* 아래 탭 */
+  .mnav{padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+  .mnav a{min-height:52px;font-size:11px;gap:4px}
+  .mnav a svg{width:22px;height:22px}
+  .foot{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+
+  /* 상단 */
+  .brand{min-height:44px;display:flex;align-items:center}
+  .ctile{min-height:44px}
+  .myp .btns .btn{height:44px}
+  .foot a{min-height:44px;display:inline-flex;align-items:center}
+  .topbar-in{height:56px}
+  .search input{height:42px;font-size:14px}
+  .composer{padding:12px 14px;gap:9px}
+  .composer .field{height:44px;font-size:14px}
+  .chat-in{padding:12px 14px}
+  .chat-in input{height:44px;font-size:14px}
+  .post{padding:16px 16px}
+  .pagehead h1{font-size:24px}
+  .pagehead p{font-size:13.5px}
+  .ghead h1{font-size:22px}
+  .ghead .desc{font-size:14px}
+  .flow .step{padding:12px 13px;font-size:12.5px}
+}
+

@@ -688,3 +688,170 @@ html[data-tone="color"]{
 .gbrand .say{font-size:11px;color:var(--bar-ink2);border-left:1px solid var(--wall-line);padding-left:8px;line-height:1.2;white-space:nowrap}
 @media (max-width:1180px){.gbrand .say{display:none}}
 @media (max-width:900px){.gbrand .kr{display:none}}
+
+/* ══════════════════════════════════════════════════════════════
+   폰(≤900) 적응형 — 모임 틀 · 2026-12-11
+   1단 · 본문 14~15px · 터치 44px · 카드 16~18px · 가로 스크롤 0
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:900px){
+  body.grp{font-size:15px;line-height:1.55}
+  .gshell{padding:16px 16px calc(100px + env(safe-area-inset-bottom));gap:12px}
+  .gmob{margin-bottom:14px}
+  .gmob .mchips{flex-wrap:wrap;overflow:visible;gap:8px;padding-bottom:0}
+  .gmob .mchips a{height:44px;padding:0 14px;font-size:13px;border-radius:22px}
+
+  /* 모임 머리 */
+  .ghero{border-radius:16px}
+  .ghero-in{padding:16px;gap:14px}
+  .ghero .lead{font-size:14px;line-height:1.65}
+  .gmeta{font-size:12.5px;gap:8px;margin-top:12px}
+  .gact{gap:8px;margin-top:4px}
+  .gtabs{flex-wrap:wrap;overflow:visible;gap:8px;margin-top:12px}
+  .gtabs a{height:44px;padding:0 15px;font-size:13.5px;border-radius:11px}
+  .gtabs .gap{margin-left:0}
+
+  /* 카드·패널 */
+  .gpanel{margin-top:12px;border-radius:16px}
+  .gcols{padding:14px;gap:12px}
+  .pcard{padding:17px;border-radius:14px}
+  .pcard+.pcard{margin-top:12px}
+  .pcard-h{margin-bottom:12px}
+  .pcard-h b{font-size:13.5px}
+  .pcard-h .aside{font-size:12px}
+  .hint{font-size:12.5px}
+  .ring .num{font-size:36px}
+  .ring .tx b{font-size:14px}
+  .ring .tx span{font-size:12px}
+  .step{font-size:13px;padding:8px 0}
+  .step .sub{font-size:11.5px}
+  .notice{padding:12px 0}
+  .notice b{font-size:13.5px}
+  .notice span{font-size:12px}
+  .sched{padding:11px 0;gap:11px}
+  .sched .tx b{font-size:13.5px}
+  .sched .tx span{font-size:12px}
+  .act{padding:11px 0}
+  .act .tx{font-size:13.5px}
+  .act .tm{font-size:11.5px}
+  .mmini{padding:9px}
+  .mmini b{font-size:13px}
+  .mmini i{font-size:11px}
+  .cprev{padding:13px 14px 12px}
+  .cprev .msg .bub{font-size:13px}
+  .cprev .cin input{height:44px;font-size:13.5px}
+
+  /* 보드 */
+  .bhead{padding:14px 16px;gap:10px}
+  .bhead .t b{font-size:15px}
+  .kcols,.mgrid2,.playgrid{padding:14px;gap:12px}
+  .kcol{padding:12px}
+  .kcol>h4{font-size:13px;padding:2px 2px 11px}
+  .kcard{padding:13px 14px}
+  .kcard b{font-size:13.5px}
+  .kfoot{margin-top:11px;gap:7px}
+  .kfoot .knm,.kfoot .kdue,.kfoot .kchk{font-size:11.5px}
+
+  /* 채팅 */
+  .chanlist{padding:12px 10px}
+  .chan{padding:11px 12px;font-size:14px;min-height:46px}
+  .convo-h{padding:12px 14px}
+  .msgs{padding:14px 14px}
+  .msg{margin-bottom:13px}
+  .msg .bub{font-size:14px;line-height:1.6;max-width:86%}
+  .msg .mh b{font-size:12.5px}
+  .msg .mh .tm{font-size:11px}
+  .composer{padding:10px 12px;gap:8px}
+  .composer .field{height:44px;font-size:14px}
+  .composer .mini{width:44px;height:44px;border-radius:10px}
+  .composer .mini svg{width:18px;height:18px}
+  .pinned{font-size:12.5px;margin:10px 12px 0}
+
+  /* 찾기 */
+  .gfilter{padding:14px}
+  .frowline{padding:10px 0}
+  .frowline .fl{width:44px;font-size:12px;padding-top:13px}
+  .fres{font-size:12.5px}
+  .fcard{padding:17px}
+  .fh b{font-size:14.5px}
+  .fh i{font-size:13px}
+  .fmeta{font-size:12px}
+  .ffoot .state{font-size:12px}
+
+  /* 모임 만들기 */
+  .formp{padding:18px 16px}
+  .formp h2{font-size:23px}
+  .frow{padding:15px 0}
+  .frow .lb{font-size:13px}
+  .ipt{height:44px;font-size:14px}
+  .ipt.area{height:84px}
+  .radios button{height:44px;padding:0 15px;font-size:13.5px}
+  .fnameline{font-size:12px}
+  .fbtns{gap:10px;margin-top:18px}
+
+  /* 모임원 */
+  .mhead{padding:14px 16px}
+  .mhead .t b{font-size:15px}
+  .mplate{padding:16px}
+  .mph b{font-size:15px}
+  .mplate p{font-size:13px}
+  .mrow,.mrow b{font-size:12.5px}
+  .mfoot span{font-size:11.5px}
+  .mplate.blank{min-height:180px}
+
+  /* 놀이 */
+  .playcard{padding:17px}
+  .playcard h3{font-size:19px}
+  .vrow{padding:12px 12px;min-height:52px;gap:10px}
+  .vrow .lb{font-size:13.5px}
+  .vrow .n{font-size:12px}
+  .vfoot{flex-wrap:wrap;gap:9px;font-size:12px}
+  .vfoot .btn{margin-left:0;width:100%}
+  .bal{grid-template-columns:1fr;gap:8px}
+  .bal .vs{justify-self:center;font-size:13px}
+  .bal button{min-height:88px}
+  .bal button .big{font-size:19px}
+  .bal button span{font-size:12px}
+  .names{gap:8px}
+  .names button{height:44px;padding:0 15px;font-size:13px}
+  .past{font-size:13px;padding:11px 0;gap:9px}
+  .past .res{font-size:12px}
+
+  /* 서랍 */
+  .drawer{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .dhead{padding:14px 16px}
+  .drawer h2{font-size:22px;padding:16px 16px 0}
+  .dmeta{font-size:12.5px}
+  .ddesc{font-size:13px}
+  .check{font-size:13px;padding:10px 0}
+  .cmt p{font-size:13px}
+  .dmsg input{height:44px;font-size:13.5px}
+  .dacts{gap:9px}
+  .dnote{font-size:11.5px}
+
+  /* 연결 안내 */
+  .cintro h1{font-size:23px}
+  .cintro p{font-size:13.5px}
+  .ctable td{font-size:12.5px}
+  .crule .rc{padding:15px}
+  .crule .rc p{font-size:12.5px}
+
+  /* 아래 탭 */
+  .gmnav{padding:8px 2px calc(8px + env(safe-area-inset-bottom))}
+  .gmnav a{min-height:52px;font-size:10.5px;gap:4px}
+  .gmnav a svg{width:22px;height:22px}
+  .gfoot{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+
+/* 폰: 모임 틀 머리·탭·작은 버튼 터치 크기 (44px) */
+@media (max-width:900px){
+  .gbrand{min-height:44px;display:flex;align-items:center}
+  .gswitch{height:44px;padding:0 10px 0 8px}
+  .gbtn-home{width:44px;height:44px}
+  .gright{gap:8px}
+  .ctile{min-height:44px;padding:9px 12px}
+  .cl-h .add,.kcol>h4 .add{width:44px;height:44px;border-radius:11px;font-size:16px}
+  .gtabs a{min-height:44px}
+  .gfoot .link,.gfoot a{min-height:44px;display:inline-flex;align-items:center}
+  .names button{min-height:44px}
+  .chan .new{min-height:18px;padding:1px 6px}
+}
