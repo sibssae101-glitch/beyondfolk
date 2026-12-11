@@ -855,3 +855,13 @@ html[data-tone="color"]{
   .names button{min-height:44px}
   .chan .new{min-height:18px;padding:1px 6px}
 }
+
+/* 아주 좁은 폰(≤420): 위 바에서 이름표에 자리를 더 준다 */
+@media (max-width:420px){
+  .gbrand b{display:none}
+  .gbrand{gap:0}
+  .gswitch{flex:1;min-width:0}
+  .past{flex-wrap:wrap}
+  .past .tm{width:auto;min-width:44px}
+  .past .res{margin-left:auto}
+}
