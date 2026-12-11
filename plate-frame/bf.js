@@ -159,6 +159,10 @@
   const CSS = `
 #bfToast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(8px);max-width:80vw;padding:10px 14px;border-radius:10px;background:#1F2A24;color:#F6F1E4;font-size:12.5px;font-weight:650;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:9999}
 #bfToast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:901px) and (max-width:1180px){
+  /* C안: 1024쯤에서도 오른쪽 칸(사람·앱·채팅)을 붙여 빈 반쪽을 없앤다 */
+  .v-c .right{display:block}
+}
 @media(max-width:900px){#bfToast{bottom:calc(92px + env(safe-area-inset-bottom));font-size:13.5px;max-width:88vw;text-align:center}}
 .bfwrap{max-width:1120px;margin:0 auto;padding:20px 24px 72px}
 .bfwrap.narrow{max-width:860px}
