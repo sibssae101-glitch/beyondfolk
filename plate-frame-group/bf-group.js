@@ -53,7 +53,7 @@
       bio: "한 달에 한 판씩 게임을 끝냅니다. 규칙을 짭니다.", doing: "이번 판 규칙과 전투 흐름을 맡았습니다. 체크인마다 보드를 정리합니다.",
       app: "이번 판 노트", appdesc: "판마다 할 일과 규칙을 적는 노트 · 무료 · 웹" },
     mirr: { name: "미르", handle: "@mirr · 연결 14 · 품앗이 9", role: "멤버", role2: "멤버 · 아트", av: "미", avc: "t-forest",
-      bio: "픽셀 캐릭터를 그립니다. 작은 게임 팀에서 아트를 맡고 있고, 혼자 만들 때 막히는 사람의 그림을 대신 다듬어 주기도 합니다.",
+      bio: "픽셀 캐릭터를 그립니다. 게임 팀에서 아트를 맡고 있고, 혼자 만들 때 막히는 사람의 그림을 대신 다듬어 주기도 합니다.",
       doing: "캐릭터 6종을 끝냈고, 지금은 타이틀 화면을 다듬고 있습니다.",
       app: "픽셀 농장 · 캐릭터 시트", appdesc: "도트 캐릭터 농장(무료) · 캐릭터 표정 양식(유료 3,000원)" },
     hangyeol: { name: "한결", handle: "@hangyeol · 연결 9 · 품앗이 5", role: "멤버", role2: "멤버 · 코드", av: "한", avc: "t-amber",
@@ -363,6 +363,77 @@
     });
     const bh = $("#view-board .bhead .t span");
     if (bh) bh.textContent = `카드 ${Object.keys(S.cards).length} · 진행 ${progress()}%`;
+  }
+
+
+  /* ────────── 보드 카드를 끌어서 칸 옮기기 ────────── */
+  let dragJustEnded = false;
+  function initBoardDrag() {
+    const board = $("#view-board");
+    if (!board || board.dataset.drag === "1") return;
+    board.dataset.drag = "1";
+    let press = null, ghost = null, active = false;
+
+    const keyOf = (col) => { const c = col.className; return c.indexOf("doing") >= 0 ? "doing" : c.indexOf("done") >= 0 ? "done" : "todo"; };
+    const colAt = (x, y) => { const el = D.elementFromPoint(x, y); return el ? el.closest(".kcol") : null; };
+    const clearHi = () => $$("#view-board .kcol").forEach((c) => c.classList.remove("drop-on"));
+
+    function finish(apply) {
+      if (!active) { if (press) clearTimeout(press.timer); press = null; return; }
+      const card = press.card, id = press.id, from = S.cards[id] && S.cards[id].col;
+      const target = press.col ? keyOf(press.col) : null;
+      clearHi();
+      if (ghost) { ghost.remove(); ghost = null; }
+      card.classList.remove("dragging");
+      D.body.style.userSelect = "";
+      active = false; press = null;
+      dragJustEnded = true;
+      setTimeout(() => { dragJustEnded = false; }, 350);
+      if (!apply || !target || !S.cards[id] || target === from) return;
+      S.cards[id].col = target;
+      if (target === "done") S.cards[id].checks = S.cards[id].checks.map((c) => [c[0], 1]);
+      save(); renderBoard(); renderHome();
+      toast(target === "done" ? "「끝남」으로 옮겼어요" : target === "doing" ? "「진행 중」으로 옮겼어요" : "「할 일」로 옮겼어요");
+    }
+
+    board.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      const card = e.target.closest(".kcard");
+      if (!card || !card.dataset.card) return;
+      press = { card, id: card.dataset.card, x: e.clientX, y: e.clientY, col: null, timer: null };
+      press.timer = setTimeout(() => {
+        if (!press) return;
+        active = true;
+        const r = press.card.getBoundingClientRect();
+        ghost = press.card.cloneNode(true);
+        ghost.className = "kcard kghost";
+        ghost.style.width = r.width + "px";
+        ghost.style.left = r.left + "px";
+        ghost.style.top = r.top + "px";
+        D.body.appendChild(ghost);
+        press.card.classList.add("dragging");
+        D.body.style.userSelect = "none";
+        try { press.card.releasePointerCapture && press.card.releasePointerCapture(e.pointerId); } catch (err) {}
+      }, 220);
+    });
+
+    board.addEventListener("pointermove", (e) => {
+      if (!press) return;
+      if (!active) { if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) { clearTimeout(press.timer); press = null; } return; }
+      if (ghost) { ghost.style.left = e.clientX - ghost.offsetWidth / 2 + "px"; ghost.style.top = e.clientY - 30 + "px"; }
+      const col = colAt(e.clientX, e.clientY);
+      if (col !== press.col) {
+        clearHi();
+        press.col = col;
+        if (col) col.classList.add("drop-on");
+      }
+    });
+
+    const up = (e) => { if (press) finish(true); };
+    board.addEventListener("pointerup", up);
+    board.addEventListener("pointercancel", () => finish(false));
+    D.addEventListener("touchmove", (e) => { if (active) e.preventDefault(); }, { passive: false });
+    board.addEventListener("contextmenu", (e) => { if (active) e.preventDefault(); });
   }
 
   /* ────────── 채팅 ────────── */
@@ -964,7 +1035,7 @@
 
     /* 보드 카드 */
     const kc = t.closest("[data-card]");
-    if (kc) { openCard(kc.dataset.card); return; }
+    if (kc) { if (dragJustEnded) return; openCard(kc.dataset.card); return; }
     if (t.closest("#dclose") || t.id === "cardscrim") { closeCard(); return; }
 
     /* 모임원 명패 */
@@ -1111,7 +1182,7 @@
     /* 투표 마치기 */
     const vf = $("#vote-finish");
     if (vf) vf.dataset.act = "vote-finish";
-    renderBoard(); renderHome(); renderPlay();
+    renderBoard(); initBoardDrag(); renderHome(); renderPlay();
     if (S.chans && S.chans.length) renderChanList();
     renderChanExtra();
     const start = location.hash.slice(1);

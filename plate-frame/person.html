@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko" data-tone="color-soft">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#245743">
+<title>명패 · Beyondfolk</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  html,body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--body)}
+  body{-webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;min-height:100vh;background:var(--wall-top);padding-bottom:34px}
+  .top{display:flex;display:flex;align-items:center;gap:8px;padding:12px 14px;position:sticky;top:0;background:var(--wall-top);border-bottom:1px solid var(--wall-line);z-index:5}
+  .top a{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:none}
+  .top svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .top .crumb{font-size:11.5px;color:var(--ph);margin-left:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .head{background:var(--glass);border-bottom:1px solid var(--edge-soft);padding:0 16px 18px}
+  .cov{height:96px;margin:0 -16px;background:var(--forest-bg);border-bottom:1px solid var(--forest-line);position:relative}
+  .cov .badge{position:absolute;right:14px;top:12px;font-size:11px;font-weight:700;color:var(--forest-text);background:var(--glass);border:1px solid var(--forest-line);border-radius:20px;padding:3px 9px}
+  .idrow{display:flex;align-items:flex-end;gap:12px;margin-top:-34px;position:relative;z-index:1}
+  .av{width:68px;height:68px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;border:3px solid var(--glass);box-shadow:0 2px 8px rgba(36,41,38,.14);flex:0 0 auto}
+  .nm{margin-top:34px;min-width:0}
+  .nm h1{font-family:var(--title);font-weight:400;font-size:24px;line-height:1.2;margin:0}
+  .nm .hd{font-size:11.5px;color:var(--ph);margin-top:2px}
+  .status{margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--ink2);display:flex;gap:7px;align-items:flex-start}
+  .status i{width:6px;height:6px;border-radius:50%;background:var(--brass);margin-top:7px;flex:0 0 auto}
+  .acts{display:flex;gap:7px;margin-top:13px}
+  .btn{flex:1;height:38px;border-radius:9px;border:1px solid var(--edge);background:var(--field);color:var(--ink);font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer}
+  .btn.on{background:var(--forest);border-color:var(--forest);color:#fff}
+  .nums{display:flex;margin-top:14px;border:1px solid var(--edge-soft);border-radius:10px;overflow:hidden;background:var(--field)}
+  .nums div{flex:1;padding:9px 4px;text-align:center;border-left:1px solid var(--edge-soft)}
+  .nums div:first-child{border-left:0}
+  .nums b{display:block;font-size:16px;font-weight:700;line-height:1.15}
+  .nums span{font-size:10.5px;color:var(--ph)}
+
+  .sec{margin-top:12px;background:var(--glass);border:1px solid var(--edge-soft);border-radius:13px;padding:14px;margin-left:12px;margin-right:12px}
+  .sec h2{font-size:12.5px;font-weight:700;margin:0 0 9px;color:var(--ink);display:flex;align-items:center;gap:7px}
+  .sec h2 .n{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ph)}
+  .bio{font-size:13px;line-height:1.72;color:var(--ink2);margin:0;white-space:pre-line}
+
+  .grp{border:1px solid var(--edge-soft);border-radius:10px;background:var(--field);padding:11px 12px}
+  .grp+.grp{margin-top:8px}
+  .grp .gh{display:flex;align-items:center;gap:7px}
+  .grp .gh b{font-size:12.5px}
+  .grp .gh .tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:20px;background:var(--forest-bg);color:var(--forest-text);border:1px solid var(--forest-line)}
+  .grp .gh .tag.t{background:var(--brass-soft);color:var(--brass-deep);border-color:var(--brass-line)}
+  .grp .gh .pc{margin-left:auto;font-size:10.5px;color:var(--ph)}
+  .grp p{font-size:11.5px;line-height:1.6;color:var(--ink2);margin:7px 0 0}
+  .bar{height:5px;border-radius:3px;background:var(--plank);overflow:hidden;margin-top:9px}
+  .bar i{display:block;height:100%;background:var(--forest)}
+
+  .chan{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--edge-soft);border-radius:10px;background:var(--field);text-decoration:none;color:inherit}
+  .chan+.chan{margin-top:7px}
+  .chan .k{width:44px;flex:0 0 auto;font-size:10px;font-weight:700;text-align:center;padding:4px 0;border-radius:6px;background:var(--plank);color:var(--ink2)}
+  .chan .k.a{background:var(--brass-soft);color:var(--brass-deep)}
+  .chan .k.t{background:var(--forest-bg);color:var(--forest-text)}
+  .chan .k.g{background:var(--slate-bg);color:var(--slate)}
+  .chan .tx{min-width:0;flex:1}
+  .chan .tx b{display:block;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chan .tx span{display:block;font-size:11px;color:var(--ph);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chan .go{font-size:13px;color:var(--ph)}
+
+  .work{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--edge-soft);border-radius:10px;background:var(--field)}
+  .work+.work{margin-top:8px}
+  .work .ic{width:38px;height:38px;border-radius:9px;background:var(--forest-bg);color:var(--forest-text);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex:0 0 auto}
+  .work .ic.slate{background:var(--slate-bg);color:var(--slate)}
+  .work .ic.terra{background:var(--av-terra-bg);color:var(--av-terra-fg)}
+  .work .tx{min-width:0}
+  .work .tx b{font-size:12.5px}
+  .work .tx p{font-size:11.5px;line-height:1.55;color:var(--ink2);margin:3px 0 6px}
+  .work .m{display:flex;gap:5px}
+  .work .m span{font-size:10px;font-weight:700;padding:2px 6px;border-radius:20px;background:var(--glass-2);border:1px solid var(--edge-soft);color:var(--ink2)}
+
+  .log{list-style:none;margin:0;padding:0}
+  .log li{display:flex;gap:9px;font-size:11.5px;line-height:1.6;color:var(--ink2);padding:6px 0}
+  .log li span{flex:0 0 38px;color:var(--ph);font-weight:700}
+  .log li+li{border-top:1px dashed var(--edge-soft)}
+
+  .empty{font-size:11.5px;color:var(--ph);line-height:1.6}
+  .foot{padding:16px 14px 0;text-align:center;font-size:10.5px;color:var(--ph)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../plate-frame-group/index.html#members"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>모임원 명패</a>
+    <span class="crumb" id="crumb"></span>
+  </div>
+  <div id="app"></div>
+  <div class="foot">Beyondfolk · 명패 시안 · 실제 사람이 아닌 예시입니다</div>
+</div>
+<script src="people-data.js"></script>
+<script>
+(function () {
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var key = (location.search.match(/[?&]p=([^&]+)/) || [])[1] || "mirr";
+  var P = window.BF_PEOPLE[key] || window.BF_PEOPLE.mirr;
+  var COL = { "t-forest": ["var(--av-forest-bg)", "var(--av-forest-fg)"], "t-slate": ["var(--av-slate-bg)", "var(--av-slate-fg)"], "t-amber": ["var(--av-amber-bg)", "var(--av-amber-fg)"], "t-terra": ["var(--av-terra-bg)", "var(--av-terra-fg)"], "t-plank": ["var(--plank)", "var(--ink2)"] };
+  var c = COL[P.tone] || COL["t-plank"];
+  document.getElementById("crumb").textContent = "명패 › " + P.name;
+  document.title = P.name + " · Beyondfolk";
+
+  var groups = P.groups.length ? P.groups.map(function (g) {
+    return '<div class="grp"><div class="gh"><b>' + esc(g.name) + '</b><span class="tag' + (g.state === "진행 중" ? "" : " t") + '">' + esc(g.role) + '</span><span class="pc">' + g.members + '명 · ' + g.pct + '%</span></div><p>' + esc(g.doing) + '</p><div class="bar"><i style="width:' + g.pct + '%"></i></div></div>';
+  }).join("") : '<p class="empty">아직 들어간 모임이 없습니다.</p>';
+
+  var channels = P.channels.length ? P.channels.map(function (ch) {
+    return '<a class="chan" href="#"><span class="k ' + esc(ch.tone) + '">' + esc(ch.k) + '</span><span class="tx"><b>' + esc(ch.n) + '</b><span>' + esc(ch.d) + '</span></span><span class="go">›</span></a>';
+  }).join("") : '<p class="empty">아직 연결한 채널이 없습니다.</p>';
+
+  var works = P.works.length ? P.works.map(function (w) {
+    return '<div class="work"><span class="ic ' + esc(w.tone) + '">' + esc(w.ico) + '</span><span class="tx"><b>' + esc(w.n) + '</b><p>' + esc(w.d) + '</p><span class="m"><span>' + esc(w.price) + '</span><span>' + esc(w.kind) + '</span></span></span></div>';
+  }).join("") : '<p class="empty">아직 명패에 올린 것이 없습니다. 이번 판이 끝나면 하나 올린다고 했습니다.</p>';
+
+  var log = P.log.length ? '<ul class="log">' + P.log.map(function (l) { return '<li><span>' + esc(l[0]) + '</span>' + esc(l[1]) + '</li>'; }).join("") + '</ul>' : '<p class="empty">기록이 쌓이면 여기에 남습니다.</p>';
+
+  document.getElementById("app").innerHTML =
+    '<div class="head">' +
+      '<div class="cov"><span class="badge">' + esc(P.role) + '</span></div>' +
+      '<div class="idrow"><span class="av" style="background:' + c[0] + ';color:' + c[1] + '">' + esc(P.ini) + '</span>' +
+        '<div class="nm"><h1>' + esc(P.name) + '</h1><div class="hd">' + esc(P.handle) + '</div></div></div>' +
+      '<div class="status"><i></i><span>' + esc(P.status) + '</span></div>' +
+      '<div class="acts"><button class="btn on">연결</button><button class="btn">쪽지</button><button class="btn">공유</button></div>' +
+      '<div class="nums"><div><b>' + P.counts.connect + '</b><span>연결</span></div><div><b>' + P.counts.give + '</b><span>품앗이</span></div><div><b>' + P.counts.works + '</b><span>만든 것</span></div></div>' +
+    '</div>' +
+    '<section class="sec"><h2>소개</h2><p class="bio">' + esc(P.bio) + '</p></section>' +
+    '<section class="sec"><h2>지금 하는 일<span class="n">모임 ' + P.groups.length + '</span></h2>' + groups + '</section>' +
+    '<section class="sec"><h2>이 사람의 채널<span class="n">' + P.channels.length + '곳</span></h2>' + channels + '</section>' +
+    '<section class="sec"><h2>만든 것<span class="n">' + P.works.length + '</span></h2>' + works + '</section>' +
+    '<section class="sec"><h2>최근 기록</h2>' + log + '</section>';
+})();
+</script>
+</body>
+</html>

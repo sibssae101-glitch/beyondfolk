@@ -23,7 +23,7 @@
       tags: ["1인 사업", "투자", "점성술"], apps: ["stock"], groups: ["indie", "weekend", "biztools"],
       counts: { connect: 12, clap: 4 } },
     mirr: { name: "미르", handle: "@mirr", ini: "미", tone: "t-forest", role: "게임 · 3년차",
-      bio: "픽셀 캐릭터를 그립니다. 작은 게임 팀에서 아트를 맡고 있고, 혼자 만들 때 막히는 사람의 그림을 대신 다듬어 주는 일도 합니다.",
+      bio: "픽셀 캐릭터를 그립니다. 게임 팀에서 아트를 맡고 있고, 혼자 만들 때 막히는 사람의 그림을 대신 다듬어 주는 일도 합니다.",
       tags: ["게임", "디자인", "픽셀 아트"], apps: ["pixel", "sheet"], groups: ["indie", "draw"],
       counts: { connect: 14, clap: 9, view: 12 } },
     dodam: { name: "도담", handle: "@dodam", ini: "도", tone: "t-slate", role: "게임 · 4년차",
@@ -51,7 +51,7 @@
       tags: ["디자인", "게임"], apps: ["saek"], groups: ["draw"],
       counts: { connect: 11, clap: 6, view: 14 } },
     mulgyeol: { name: "물결", handle: "@mulgyeol", ini: "물", tone: "t-forest", role: "게임 · 1년차",
-      bio: "소리와 화면을 함께 만듭니다. 작은 게임 하나를 끝내는 중입니다.",
+      bio: "소리와 화면을 함께 만듭니다. 게임 하나를 끝내는 중입니다.",
       tags: ["게임", "앱"], apps: ["soundbox"], groups: ["indie"], counts: { connect: 3, clap: 0 } }
   };
 
@@ -91,7 +91,6 @@
     biztools: { name: "1인 사업 도구 만들기", ini: "사", cls: "a", field: "사업", members: 5, cap: 8, pct: 45, state: "모집 중" },
     draw: { name: "주말 그림 모임", ini: "그", cls: "s", field: "디자인", members: 5, cap: 8, pct: 30, state: "모집 중" },
     pixelclass: { name: "픽셀 아트 주말반", ini: "픽", cls: "", field: "게임", members: 6, cap: 8, pct: 75, state: "모집 중" },
-    smallgame: { name: "작은 게임 같이 해보기", ini: "작", cls: "", field: "게임", members: 2, cap: 6, pct: 33, state: "모집 중" },
     jangbu: { name: "사장님 장부 모임", ini: "장", cls: "a", field: "사업", members: 3, cap: 8, pct: 38, state: "진행 중" },
     sound: { name: "소리 상자 만드는 사람들", ini: "소", cls: "t", field: "음악", members: 3, cap: 6, pct: 50, state: "모집 중" },
     colorstudy: { name: "디자인 색 줄이기 스터디", ini: "디", cls: "s", field: "디자인", members: 4, cap: 6, pct: 66, state: "모집 중" },
@@ -447,8 +446,8 @@
         <div class="bfhead"><div><h1>모임 만들기</h1><p>이름과 분야만 정하면 바로 열립니다. 나머지는 나중에 고쳐도 됩니다.</p></div></div>
         <div class="bfcard setpanel">
           <div class="bfform">
-            <div class="fl">모임 이름</div><input class="bfinput ipt" id="ng-name" value="작은 게임 같이 해보기" maxlength="30">
-            <div class="fl" style="margin-top:14px">한 줄 소개</div><input class="bfinput ipt" id="ng-intro" value="처음 만드는 사람끼리 한 판짜리 게임을 같이 만듭니다." maxlength="60">
+            <div class="fl">모임 이름</div><input class="bfinput ipt" id="ng-name" value="" placeholder="모임 이름을 적어 주세요" maxlength="30">
+            <div class="fl" style="margin-top:14px">한 줄 소개</div><input class="bfinput ipt" id="ng-intro" value="" placeholder="어떤 모임인지 한 문장으로 적어 주세요" maxlength="60">
             <div class="fl" style="margin-top:14px">분야</div>
             <div class="radios"><button class="on">게임</button><button>개발</button><button>디자인</button><button>음악</button><button>글쓰기</button><button>사업</button></div>
             <div class="fl" style="margin-top:14px">가입 방식</div>
