@@ -274,8 +274,7 @@
     $("#d-comments").innerHTML = d.cmts.length
       ? d.cmts.map((c) => `<div class="cmt"><span class="avatar xs ${c[1]}">${esc(c[0].slice(0, 1))}</span><div class="tx"><div class="hd"><b>${esc(c[0])}</b><span class="num">${esc(c[3])}</span></div><p>${esc(c[2])}</p></div></div>`).join("")
       : '<p class="checks-empty">아직 댓글이 없습니다.</p>';
-    const mv = $(".dacts .btn.green");
-    if (mv) mv.textContent = d.col === "done" ? "할 일로 되돌리기" : "끝남으로 옮기기";
+    $$("#d-colpick .btn").forEach((b) => b.classList.toggle("on", b.dataset.col === d.col));
   }
   function closeCard() { const s = $("#cardscrim"), dr = $("#carddrawer"); if (s) s.hidden = true; if (dr) dr.hidden = true; if ($("#memdrawer") && $("#memdrawer").hidden) D.body.style.overflow = ""; }
 
@@ -400,7 +399,7 @@
       if (e.pointerType === "mouse" && e.button !== 0) return;
       const card = e.target.closest(".kcard");
       if (!card || !card.dataset.card) return;
-      press = { card, id: card.dataset.card, x: e.clientX, y: e.clientY, col: null, timer: null };
+      press = { card, id: card.dataset.card, x: e.clientX, y: e.clientY, cx: e.clientX, cy: e.clientY, col: null, timer: null };
       press.timer = setTimeout(() => {
         if (!press) return;
         active = true;
@@ -412,14 +411,16 @@
         ghost.style.top = r.top + "px";
         D.body.appendChild(ghost);
         press.card.classList.add("dragging");
+        autoScroll();
         D.body.style.userSelect = "none";
         try { press.card.releasePointerCapture && press.card.releasePointerCapture(e.pointerId); } catch (err) {}
       }, 220);
     });
 
-    board.addEventListener("pointermove", (e) => {
+    D.addEventListener("pointermove", (e) => {
       if (!press) return;
       if (!active) { if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) { clearTimeout(press.timer); press = null; } return; }
+      press.cx = e.clientX; press.cy = e.clientY;
       if (ghost) { ghost.style.left = e.clientX - ghost.offsetWidth / 2 + "px"; ghost.style.top = e.clientY - 30 + "px"; }
       const col = colAt(e.clientX, e.clientY);
       if (col !== press.col) {
@@ -429,9 +430,18 @@
       }
     });
 
-    const up = (e) => { if (press) finish(true); };
-    board.addEventListener("pointerup", up);
-    board.addEventListener("pointercancel", () => finish(false));
+    const up = () => { if (press) finish(true); };
+    D.addEventListener("pointerup", up);
+    D.addEventListener("pointercancel", () => finish(false));
+    /* 화면 위·아래 끝에 닿으면 저절로 스크롤 — 폰에서 칸이 세로로 쌓여 있어도 끝까지 끌 수 있게 */
+    function autoScroll() {
+      if (!active || !press) return;
+      const y = press.cy || 0, h = D.defaultView.innerHeight, edge = 110;
+      if (y < edge) D.defaultView.scrollBy(0, -Math.ceil((edge - y) / 4));
+      else if (y > h - edge) D.defaultView.scrollBy(0, Math.ceil((y - (h - edge)) / 4));
+      if (ghost) { ghost.style.left = (press.cx || 0) - ghost.offsetWidth / 2 + "px"; ghost.style.top = (press.cy || 0) - 30 + "px"; }
+      D.defaultView.requestAnimationFrame(autoScroll);
+    }
     D.addEventListener("touchmove", (e) => { if (active) e.preventDefault(); }, { passive: false });
     board.addEventListener("contextmenu", (e) => { if (active) e.preventDefault(); });
   }
@@ -727,12 +737,14 @@
     toast("댓글을 남겼어요");
   }
 
-  function moveCard() {
+  function moveCard(to) {
     const d = S.cards[curCard]; if (!d) return;
-    d.col = d.col === "done" ? "doing" : "done";
-    if (d.col === "done") d.checks = d.checks.map((c) => [c[0], 1]);
+    const target = to || (d.col === "done" ? "doing" : "done");
+    if (target === d.col) { toast("이미 「" + (target === "done" ? "끝남" : target === "doing" ? "진행 중" : "할 일") + "」에 있어요"); return; }
+    d.col = target;
+    if (target === "done") d.checks = d.checks.map((c) => [c[0], 1]);
     save(); renderChecks(); renderBoard(); renderHome();
-    toast(d.col === "done" ? "「끝남」으로 옮겼어요" : "「진행 중」으로 되돌렸어요");
+    toast("「" + (target === "done" ? "끝남" : target === "doing" ? "진행 중" : "할 일") + "」으로 옮겼어요");
   }
 
   function newCard(col) {
@@ -815,6 +827,7 @@
         }
         case "comment-add": addComment(); return;
         case "card-move": moveCard(); return;
+        case "move-to": moveCard(a.dataset.col); return;
         case "board-filter": {
           $$("#view-board .bhead .chips button").forEach((b) => b.classList.toggle("on", b === a));
           const mode = a.textContent.trim();

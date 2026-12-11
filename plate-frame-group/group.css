@@ -255,6 +255,9 @@ html[data-tone="color"]{
 .dmsg input{flex:1;height:34px;border:1px solid var(--edge);border-radius:8px;background:var(--field);padding:0 10px;font-size:12px;outline:none;color:var(--ink)}
 .dmsg input::placeholder{color:var(--ph)}
 .dacts{display:flex;gap:7px;padding:16px 16px 0;border-top:1px solid var(--edge-soft);margin-top:16px}
+.dcols{display:flex;gap:7px;padding:0 16px}
+.dcols .btn{flex:1}
+.dcols .btn.on{background:var(--forest);color:#F6F1E4;border-color:var(--forest)}
 .dacts .btn{flex:1}
 .dnote{margin:12px 16px 0;font-size:10.5px;line-height:1.6;color:var(--ink3);background:var(--glass-2);border:1px solid var(--edge-soft);border-radius:8px;padding:9px 11px}
 
